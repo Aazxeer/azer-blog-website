@@ -1,0 +1,43 @@
+<%- include('partials/head', { title: page.title, description: page.description }) %>
+<body>
+  <div class="shell">
+    <%- include('partials/rail', { nav: page.nav }) %>
+
+    <main class="page">
+      <div class="topbar">
+        <p id="today" class="topbar-date"></p>
+        <label class="search">
+          <span class="sr-only">Search posts</span>
+          <input id="search" type="search" placeholder="Search posts…" autocomplete="off">
+        </label>
+      </div>
+
+      <header class="masthead">
+        <h1>Latest posts</h1>
+        <p class="tagline">A small blog, saved in this browser.</p>
+        <p class="masthead-actions">
+          <a class="btn" href="write.html">Write a post</a>
+        </p>
+      </header>
+
+      <section id="featured" aria-label="Featured post"></section>
+
+      <section aria-labelledby="archive-title">
+        <div class="section-head">
+          <h2 id="archive-title">Archive</h2>
+          <p id="post-count" class="meta"></p>
+        </div>
+        <div id="feed" class="story-grid"></div>
+      </section>
+
+      <footer class="page-footer">
+        <p>azer — written and stored in this browser.</p>
+        <p><a class="link" href="explore.html">Explore public APIs</a></p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>

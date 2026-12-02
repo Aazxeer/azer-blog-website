@@ -1,0 +1,66 @@
+<%- include('partials/head', { title: page.title, description: page.description }) %>
+<body>
+  <div class="shell">
+    <%- include('partials/rail', { nav: page.nav }) %>
+
+    <main class="page">
+      <div class="topbar">
+        <p class="topbar-date">New post</p>
+        <a class="top-link" href="index.html">← Back to the index</a>
+      </div>
+
+      <header class="page-head">
+        <h1>Write a post</h1>
+        <p class="lede">Drafts save in this browser. Publishing saves the post here too — nothing leaves this device.</p>
+      </header>
+
+      <div id="storage-warning" class="notice" hidden>
+        This browser is blocking local storage, so drafts and posts can’t be saved. Private windows and some
+        privacy settings do this.
+      </div>
+
+      <form id="post-form" class="sheet" novalidate>
+        <label class="field">
+          <span class="field-label">Title</span>
+          <input id="title" class="title-input" name="title" maxlength="120" placeholder="Give it a title…" required>
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span class="field-label">Your name</span>
+            <input id="author" name="author" maxlength="40" placeholder="Who’s writing?" required>
+          </label>
+
+          <fieldset class="field">
+            <legend class="field-label">Tag</legend>
+            <select id="tag" name="tag">
+              <option value="Notes">Notes</option>
+              <option value="Build Log">Build Log</option>
+              <option value="Reading">Reading</option>
+              <option value="Life">Life</option>
+            </select>
+          </fieldset>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Body</span>
+          <textarea id="body" name="body" maxlength="20000" placeholder="Start writing…" required></textarea>
+        </label>
+
+        <div class="composer-foot">
+          <p id="stats" class="meta"></p>
+          <p id="draft-status" class="meta draft-status" aria-live="polite">Autosaves as you type</p>
+          <div class="actions">
+            <button id="discard" class="btn ghost" type="button">Discard draft</button>
+            <button type="submit" class="btn">Publish post</button>
+          </div>
+        </div>
+        <p id="form-msg" class="error" role="alert"></p>
+      </form>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="write.js"></script>
+</body>
+</html>

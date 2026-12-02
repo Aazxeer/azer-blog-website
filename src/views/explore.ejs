@@ -1,0 +1,43 @@
+<%- include('partials/head', { title: page.title, description: page.description }) %>
+<body>
+  <div class="shell">
+    <%- include('partials/rail', { nav: page.nav }) %>
+
+    <main class="page">
+      <div class="topbar">
+        <p class="eyebrow">Public APIs</p>
+        <p class="meta">Nothing stored</p>
+      </div>
+
+      <header class="page-head">
+        <h1>Explore</h1>
+        <p class="lede">A few live corners of the web, fetched fresh on each visit. If an API is asleep, the page still works.</p>
+      </header>
+
+      <section class="quote-card" aria-labelledby="quote-label">
+        <p id="quote-label" class="quote-label">Quote of the day</p>
+        <blockquote id="quote-text" class="quote">Looking for a good line…</blockquote>
+        <p id="quote-author" class="quote-author"></p>
+        <button id="quote-refresh" class="btn ghost" type="button">New quote</button>
+      </section>
+
+      <section aria-labelledby="reading-title">
+        <div class="section-head">
+          <h2 id="reading-title">From dev.to</h2>
+          <p class="meta">Top posts this week</p>
+        </div>
+        <div id="articles" class="article-grid">
+          <p class="meta">Loading…</p>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <p>Data via <a class="link" href="https://dev.to/api" target="_blank" rel="noopener noreferrer">dev.to</a> and <a class="link" href="https://dummyjson.com/docs/quotes" target="_blank" rel="noopener noreferrer">DummyJSON</a>.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="explore.js"></script>
+</body>
+</html>

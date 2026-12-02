@@ -1,0 +1,13 @@
+{
+  "name": "azer-blog-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small local-first blog, pre-rendered from EJS for static GitHub Pages.",
+  "scripts": {
+    "build": "node build.js",
+    "preview": "node build.js && node preview.js"
+  },
+  "devDependencies": {
+    "ejs": "^3.1.10"
+  }
+}

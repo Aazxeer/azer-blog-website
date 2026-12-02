@@ -1,0 +1,12 @@
+    <aside class="rail">
+      <a class="brand" href="index.html">azer</a>
+      <p class="rail-kicker">A small blog</p>
+      <nav class="rail-nav" aria-label="Main">
+        <% const links = [['index.html', 'Index'], ['write.html', 'Write'], ['explore.html', 'Explore']]; %>
+        <% links.forEach(([href, label]) => { %>
+        <a href="<%= href %>" data-nav="<%= href %>"<% if (nav === href) { %> aria-current="page"<% } %>><%= label %></a>
+        <% }); %>
+      </nav>
+      <div class="rail-stats" data-stats aria-label="Blog statistics">0 posts · 0 comments</div>
+      <p class="rail-note">Posts are saved in this browser.</p>
+    </aside>

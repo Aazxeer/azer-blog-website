@@ -1,0 +1,42 @@
+<%- include('partials/head', { title: page.title, description: page.description }) %>
+<body>
+  <div class="shell">
+    <%- include('partials/rail', { nav: page.nav }) %>
+
+    <main class="page">
+      <div class="topbar">
+        <a class="top-link" href="index.html">← All posts</a>
+      </div>
+
+      <article id="post" class="post" aria-live="polite">
+        <p class="meta">Loading…</p>
+      </article>
+
+      <section class="comments" aria-labelledby="comments-title">
+        <div class="section-head">
+          <h2 id="comments-title">Comments</h2>
+          <p id="comment-count" class="meta"></p>
+        </div>
+        <ul id="comments-list" class="comment-list"></ul>
+
+        <form id="comment-form" class="comment-form" novalidate>
+          <h3>Add a comment</h3>
+          <label class="field">
+            <span class="field-label">Name</span>
+            <input id="c-author" name="author" maxlength="40" placeholder="Your name" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Comment</span>
+            <textarea id="c-body" name="body" maxlength="1000" placeholder="Write a comment…" required></textarea>
+          </label>
+          <button class="btn" type="submit">Post comment</button>
+          <p id="comment-msg" class="meta" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="post.js"></script>
+</body>
+</html>
